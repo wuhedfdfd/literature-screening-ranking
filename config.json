@@ -1,8 +1,9 @@
 {
   "skill": {
     "name": "literature-screening-ranking",
-    "version": "2.0.0",
+    "version": "4.0.0",
     "entrypoint": "SKILL.md",
+    "focus": "词面诱饵排除 + 关键文献前置",
     "runtime_contract": {
       "input": ["/input/case.json", "/input/task.md"],
       "work_dir": "/app/work",
@@ -18,20 +19,19 @@
     "external_credentials": false
   },
   "resources": [
-    {"path": "SKILL.md", "type": "entrypoint", "required": true},
-    {"path": "references/screening-rubric.md", "type": "rule", "required": true, "loaded_at": "step 3.3"},
-    {"path": "references/dedup-and-conflict.md", "type": "rule", "required": true, "loaded_at": "step 3.2"},
-    {"path": "references/ranking-and-trace.md", "type": "rule", "required": true, "loaded_at": "step 3.4"},
-    {"path": "scripts/build_result.py", "type": "script", "required": false, "fallback": "手工按模板写 result.json"},
-    {"path": "scripts/validate_result.py", "type": "script", "required": false},
+    {"path": "SKILL.md", "type": "entrypoint", "required": true, "note": "63 行，规则内联，主流程无外部依赖"},
+    {"path": "references/decision-card.md", "type": "rule", "required": false, "note": "可选判定卡；合并自旧三份规则，边界案例时参考"},
+    {"path": "scripts/build_result.py", "type": "script", "required": false, "note": "可选批量构建；主流程直接写 result.json"},
+    {"path": "scripts/validate_result.py", "type": "script", "required": false, "note": "可选自查"},
     {"path": "assets/result_template.json", "type": "template", "required": false},
-    {"path": "examples/synthetic/", "type": "example", "required": false, "note": "合成示例，非官方案例"}
+    {"path": "examples/synthetic/", "type": "example", "required": false, "note": "合成示例，非官方案例"},
+    {"path": "GITHUB_URL.txt", "type": "metadata", "required": false, "note": "公开作品链接，+5 附加分"}
   ],
   "output_contract_policy": {
     "case_id": "取自 case.json（兼容 case_id/id/challenge_id）",
     "fields": "逐字段镜像 case.json 的 output_contract（支持字段列表、JSON Schema properties、示例对象）",
     "missing_field": "写 null 并在 contract_field_status 标 not_provided，不臆造",
-    "overwrite_policy": "构建器计算的字段（records/ranking/status 等）优先于契约中的占位值"
+    "overwrite_policy": "计算字段（records/ranking/status 等）优先于契约中的占位值"
   },
   "integrity": {
     "text_files_only": true,
