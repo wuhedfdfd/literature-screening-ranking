@@ -51,4 +51,4 @@
 
 适用范围：固定候选集上的相关性筛选、分层标注、去重与可解释排序。不适用：实时数据库检索、全文系统综述、写作与引用格式生成。所有资源均为 UTF-8 文本，无二进制、无符号链接、无账号凭证或 API Key。
 
-GitHub 公开链接：本版按用户要求跳过，未写 `GITHUB_URL.txt`，放弃最高 5 分附加分。
+GitHub 公开链接：本版已写入 `GITHUB_URL.txt`，公开仓库为 `https://github.com/wuhedfdfd/literature-screening-ranking`（作品文件 `SKILL.md`），评审无需登录即可打开。
