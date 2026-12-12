@@ -1,0 +1,14 @@
+{
+  "scope": "self-authored synthetic deterministic tests; not official cases",
+  "assertions_passed": 51,
+  "series_panels": 2,
+  "fresh_run_directories": 2,
+  "rendered_panel_dimensions": [480, 180],
+  "contact_sheet_opened": true,
+  "visual_findings": "Unified fill, stroke and label size; labels and rightward arrows intact; no visible clipping or overlap.",
+  "protected_checks": ["exact labels", "canvas", "geometry", "element counts", "references"],
+  "tolerance_for_protected_checks": 0,
+  "tooling": ["Python 3", "resvg-py 0.5.0", "Pillow", "jsonschema 4.26.0", "skill-creator quick_validate.py"],
+  "not_executed": ["formal cases", "official output_contract validation", "official validator", "image model", "DeepSeek Harness A/B"],
+  "formal_resource_limitation": "Pinned public dataset provides manifests only, not listed SVG/config/asset files."
+}
