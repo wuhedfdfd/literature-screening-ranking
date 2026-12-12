@@ -1,0 +1,43 @@
+{
+  "skill": {
+    "name": "literature-screening-ranking",
+    "version": "2.0.0",
+    "entrypoint": "SKILL.md",
+    "runtime_contract": {
+      "input": ["/input/case.json", "/input/task.md"],
+      "work_dir": "/app/work",
+      "output": "/app/output/result.json",
+      "installed_path": "/skills/weekly-skill",
+      "budget": "64 model requests / 900 seconds / 16384 tokens per response"
+    }
+  },
+  "dependencies": {
+    "python": ">=3.8",
+    "packages": [],
+    "network": false,
+    "external_credentials": false
+  },
+  "resources": [
+    {"path": "SKILL.md", "type": "entrypoint", "required": true},
+    {"path": "references/screening-rubric.md", "type": "rule", "required": true, "loaded_at": "step 3.3"},
+    {"path": "references/dedup-and-conflict.md", "type": "rule", "required": true, "loaded_at": "step 3.2"},
+    {"path": "references/ranking-and-trace.md", "type": "rule", "required": true, "loaded_at": "step 3.4"},
+    {"path": "scripts/build_result.py", "type": "script", "required": false, "fallback": "手工按模板写 result.json"},
+    {"path": "scripts/validate_result.py", "type": "script", "required": false},
+    {"path": "assets/result_template.json", "type": "template", "required": false},
+    {"path": "examples/synthetic/", "type": "example", "required": false, "note": "合成示例，非官方案例"}
+  ],
+  "output_contract_policy": {
+    "case_id": "取自 case.json（兼容 case_id/id/challenge_id）",
+    "fields": "逐字段镜像 case.json 的 output_contract（支持字段列表、JSON Schema properties、示例对象）",
+    "missing_field": "写 null 并在 contract_field_status 标 not_provided，不臆造",
+    "overwrite_policy": "构建器计算的字段（records/ranking/status 等）优先于契约中的占位值"
+  },
+  "integrity": {
+    "text_files_only": true,
+    "encoding": "UTF-8",
+    "no_symlinks": true,
+    "no_credentials": true,
+    "no_prepared_answers": true
+  }
+}
