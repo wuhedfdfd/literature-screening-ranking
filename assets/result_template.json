@@ -1,0 +1,151 @@
+{
+  "_comment": "字段模板，仅示意结构；所有论文题名、作者、摘要片段均为占位符，不是任何案例的答案。核心必填字段见 references/ranking-and-trace.md 第 5 节。",
+  "findings_example": {
+    "case_id": "示例-case-id",
+    "status": "completed",
+    "case_standard": [
+      {"path": "$.annotation_guideline", "value": "<案例自带标注标准原文；未提供则为空数组>"}
+    ],
+    "assumptions": [
+      "案例未提供标注标准，使用 Skill 默认口径",
+      "未指定 top-k，采用前 20% 为优先复核区",
+      "仅使用 /input 提供的有限快照，不联网检索"
+    ],
+    "input_summary": {
+      "input_total": 0,
+      "missing_field_counts": {"abstract": 0, "year": 0},
+      "source_paths": ["/input/case.json", "/input/task.md"]
+    },
+    "dedup_summary": {
+      "input_total": 0,
+      "work_units": 0,
+      "merged_count": 0,
+      "removed_duplicate_count": 0,
+      "needs_review_count": 0,
+      "fixture_count": 0
+    },
+    "records": [
+      {
+        "work_unit_id": "WU-示例",
+        "member_ids": ["示例候选id"],
+        "title": "<输入中的原始题名>",
+        "authors": ["<输入中的作者>"],
+        "year": null,
+        "venue": null,
+        "doi": null,
+        "source_url": null,
+        "fixture": false,
+        "pub_status": "unknown",
+        "preferred_citation": null,
+        "relevance_level": null,
+        "review_queue": false,
+        "review_reason": null,
+        "evidence_level": "abstract",
+        "scores": {
+          "research_question_fit": 2,
+          "population_fit": 1,
+          "method_fit": 2,
+          "evidence_fit": 1,
+          "time_fit": 2,
+          "conflict_flag": 0
+        },
+        "score": 8,
+        "decision": "pending",
+        "evidence_role": "method_reference",
+        "priority_zone": "review_first",
+        "rationale": "命中边界规则：<说明依据字段/摘要片段与判定条件>",
+        "evidence_quote": "<逐字摘自输入的片段，缺失则 null>",
+        "source_locator": "case.json:candidates[0].abstract:sentence[1]",
+        "confidence": "medium",
+        "status": "completed",
+        "uncertainty_note": ""
+      }
+    ],
+    "ranking": [
+      {
+        "rank": 1,
+        "work_unit_id": "WU-示例",
+        "decision": "pending",
+        "score": 8,
+        "priority_zone": "review_first",
+        "tie_break_reason": "首位，无需平局判定"
+      }
+    ],
+    "ranking_rules": "决策层 include>pending>exclude；score 降序；evidence_fit 降序；年份降序；题名字序；原始顺序。",
+    "ranking_scoring_source": "skill_default",
+    "evidence_log": [
+      {
+        "step": "read_input",
+        "action": "读取 /input/case.json 与 /input/task.md",
+        "source_locator": "/input/case.json",
+        "timestamp": "<真实运行时间>",
+        "detail": "<实际读取的字段与条数>"
+      },
+      {
+        "step": "case_standard",
+        "action": "提取案例自带标注标准",
+        "source_locator": "<实际路径或'未提供'>",
+        "timestamp": "<真实运行时间>",
+        "detail": "<原文或说明>"
+      }
+    ],
+    "uncertainty": [
+      {
+        "work_unit_id": "WU-示例",
+        "reason": "<摘要缺失/标注冲突/低置信度去重>",
+        "impact": "<对筛选或排序的影响>",
+        "suggested_action": "<人工复核建议>"
+      }
+    ],
+    "change_record": [
+      {
+        "step": "dedup",
+        "from": "c-01 + c-09",
+        "to": "WU-示例",
+        "reason": "同一 DOI 的预印本与正式版合并",
+        "timestamp": "<真实运行时间>"
+      }
+    ],
+    "screening_summary": {
+      "include_count": 0,
+      "pending_count": 1,
+      "exclude_count": 0,
+      "core_evidence_count": 0,
+      "method_reference_count": 1,
+      "background_count": 0
+    }
+  },
+  "result_skeleton": {
+    "case_id": "<取自 case.json>",
+    "output_contract_fields": [],
+    "contract_field_status": {},
+    "contract_source": null,
+    "status": "completed|completed_empty|partial|failed",
+    "assumptions": [],
+    "case_standard": [],
+    "input_summary": {},
+    "dedup_summary": {},
+    "records": [],
+    "ranking": [],
+    "ranking_rules": "",
+    "ranking_scoring_source": "skill_default",
+    "evidence_log": [],
+    "uncertainty": [],
+    "change_record": [],
+    "screening_summary": {},
+    "diagnostics": {
+      "baseline": "title_keyword_hits",
+      "baseline_top5": [],
+      "skill_top5": [],
+      "changed_positions": 0,
+      "note": "基线为可复现的词面代理，不是官方白板分数"
+    },
+    "top_k": 0
+  },
+  "minimal_call_example": {
+    "note": "示意样例，不是正式案例结果；可运行的合成示例见 examples/synthetic/",
+    "input": "case.json 含 research_question、candidates 数组，可选 output_contract / annotation_guideline",
+    "call": "python /skills/weekly-skill/scripts/build_result.py --case /input/case.json --findings /app/work/findings.json --out /app/output/result.json && python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json",
+    "output": "result.json 含全量 records、ranking、证据日志、诊断对照与状态字段"
+  }
+}
