@@ -2,10 +2,10 @@
 name: literature-screening-ranking
 description: "Use this skill when the user provides a research question plus a batch of candidate papers and asks for per-paper relevance screening, inclusion/exclusion or pending labels, duplicate/version merging, explainable priority ranking, or a reviewable evidence record. 触发场景：文献筛选、候选文献排序、逐条相关性判断、题名命中但对象不匹配、关键文献前置、预印本与正式版去重、冲突裁定、人工复核优先级。输出单个 result.json，含 case_id、全量记录、排序、来源定位、状态与不确定性。不用于实时数据库检索、全文系统综述、论文写作或预生成答案。"
 agent_created: true
-version: 4.0.0
+version: 5.0.0
 ---
 
-# 文献筛选与智能排序（v4 · 聚焦版）
+# 文献筛选与智能排序（v5 · 聚焦版）
 
 ## 一句话原则
 
