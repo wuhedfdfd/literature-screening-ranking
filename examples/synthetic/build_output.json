@@ -1,0 +1,1 @@
+{"out": "examples/synthetic/result.json", "case_id": "synthetic-demo-001", "input_total": 5, "records": 4, "ranking": 4, "covered_original_ids": 5, "contract_fields": ["case_id", "records", "ranking", "status"], "diagnostics_baseline": "title_keyword_hits"}
