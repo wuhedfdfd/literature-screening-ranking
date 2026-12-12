@@ -1,54 +1,43 @@
-# SUBMISSION — 文献筛选与智能排序 Skill（v2）
+# SUBMISSION — 文献筛选与智能排序 Skill（v4 · 聚焦版）
 
 ## 好任务
 
-真实科研检索的瓶颈不是“找不到论文”，而是候选列表里混着题名命中但对象错配的噪声、预印本与正式版的重复、同一研究的多篇报道，以及无法解释的排序。用户真正需要的是逐条判断相关性、把关键证据放到会看的位置，并让每条保留/待定/排除都能被他人复核。本题把它收敛到固定快照上的全量筛选，评价标签一致性、关键文献前置和证据可复核性，与目标场景高度一致。
+检索返回的大量候选里，题名带关键词的论文可能用错研究对象或方法，真正有用的证据却排在 40 位以后；筛选过程又常常不可解释。这道题要求交付一个能被 Agent 调用的 Skill，逐条判断相关性、保留复核依据、把关键文献前置，并处理版本重复与冲突。值得做，因为它直接降低人工初筛成本，且结果可被他人复核。
 
 ## 好作品
 
-提交的是可被调用的 Skill，不是预制答案：
+`SKILL.md` 是唯一入口，平台安装到 `/skills/weekly-skill` 后由 DeepSeek Harness 在固定案例上运行。v4 是一个**聚焦版**：只解决题目点名的一个问题——词面诱饵排除 + 关键文献前置，用一条主线直接产出 `/app/output/result.json`。
 
-- `SKILL.md`（v2）：合规 YAML frontmatter + 触发条件 + 运行前六项检查 + 六步工作流 + 异常处理 + 预算纪律；明确“案例自带标注标准优先于 Skill 默认口径”。
-- `references/screening-rubric.md`：标准优先级、六维兜底判定、自有标签映射、词面诱饵三段式检测、六条硬排除、边界案例与优先区/复核队列。
-- `references/dedup-and-conflict.md`：规范化键、六级合并优先级、工作单元字段、预印本↔正式版配对、召回护栏、夹具处理、数量透明。
-- `references/ranking-and-trace.md`：打分公式、六级平局规则、词面基线对照、契约镜像策略、字段清单、11 项证据日志与可复核性自检。
-- `scripts/build_result.py` / `validate_result.py`：纯标准库；递归发现候选、多键名 `case_id`、JSON Schema 契约、空候选处理、全量 id 覆盖、契约字段不覆盖计算字段、基线诊断、凭证与禁止字段检查。
-- `assets/result_template.json`、`README.md`、`config.json`、`examples/synthetic/`：模板、调用说明、依赖清单与最小可运行示例。
+**输入**：`/input/case.json` + `/input/task.md`。**输出**：单个 `result.json`，含 `case_id`、全量记录、排序、来源定位、状态与不确定性。
 
-方法来源已内化进文本资源，运行时不依赖作者本机环境：参考 `academic-search` 的题录核验、证据层级、证据矩阵与检索边界透明；参考 `real-literature-search-arxiv` 的工作单元、版本合并、预印本/期刊配对、低置信度 `needs_review`、计数透明与夹具分离；按 `skill-creator` 规范组织分层。
+**关键流程**：先落盘全量骨架（防预算中断）→ 锁定案例自带标注标准并逐字镜像 `output_contract` → 逐条判定（词面诱饵三段式检测为核心）→ 去重（召回护栏保住所有原始 id）→ 可解释排序（决策层 → 分数 → 证据 → 年份 → 题名，同分写理由）→ 覆盖更新结果。
 
-输入输出：运行时读取 `/input/case.json` 与 `/input/task.md`，识别案例标注标准并逐字段镜像 `output_contract`；先落盘全量骨架，再逐条判定写入 `/app/work/findings.json`；脚本生成 `/app/output/result.json`，含 `case_id`、全量 `records`、`ranking`、证据日志、基线诊断、状态、不确定性与变更记录。
+**适用**：固定候选集上的相关性筛选、分层、去重与排序。**不适用**：实时数据库检索、全文系统综述、论文写作、预制答案。
+
+**为什么从 v2 改成 v4**：题目第 32 行要求「选择一个明确问题，形成能够真实运行的最小成果」，第 21 行明确「不看用了多少特征」；讨论区 S4 分享的 CRANE（ICML 2025）指出强结构化 schema 会挤压推理。v2 是六方向全覆盖、129 行主文件 + 3 份规则 + 双重结构化输出（先写 `findings.json` 再跑脚本）；v1（较简）65 分、v2 64 分，方向上印证了减法的必要性。
+
+- v4 主文件 63 行（v2 为 129 行），规则内联，运行时不强制加载任何 reference。
+- 删除 `findings.json` 中间层：Agent 直接写 `result.json`，少一次完整结构化输出，把 64 请求 / 900 秒预算留给「判断相关性」本身。
+- 三份规则合并为一份 `references/decision-card.md`，降级为可选资源。
+- 脚本（`build_result.py` / `validate_result.py`）、模板与合成示例保留为随包可复用资产，但主流程不依赖。
+
+方法来源已内化为文本：参考 `academic-search` 的题录核验与证据层级、`real-literature-search-arxiv` 的工作单元与预印本/期刊配对、`skill-creator` 的规范组织。运行时不依赖作者本机环境。
 
 ## 好效果
 
-**v1（attempt 156689）得分 65/100，最终分。** 评语为 “Solid — refine for a more complete and rigorous solution.” 平台未公开分项分数，故 v2 按 rubric 的高权重项与已知失效模式做定向改进。
+三个 attempt 的真实结果：
 
-### v1 → v2 改进对照
-
-| 评分项 | v1 薄弱点 | v2 改动 |
+| Attempt | 版本 | 得分 |
 |---|---|---|
-| 结果正确性 15 | 固定六维/权重可能强加于案例，未显式读取案例自带标注标准 | 新增“标准优先级”：先找 `annotation_guideline`/`relevance_criteria`/纳排条件，原文入 `assumptions` 并覆盖默认口径；自有标签原值写入 `relevance_level` |
-| 任务完成度 15 | 未显式处理题面点名的“关键词题名命中但对象不匹配” | 新增词面诱饵三步检测与 E5 三段式取证句式；反向“题名未命中但摘要匹配”也不压制 |
-| 结果完整性 5 | 去重可能让原始 id 从输出消失 | 召回护栏：所有原始 id 必须留在 `member_ids`，构建器自动补全未判定候选，校验器逐 id 检查 |
-| 结果可核验性 5 | 平局/优先区与证据链不够显式 | 11 项证据日志最小集合（含 `early_save`、`case_standard`、`baseline_compare`）；`ranking_rules` 与 `tie_break_reason` 必写 |
-| 质量/效率/增益可验证 25 | 只有文字自述，缺少可复现对照 | `baseline_title_hits` + `diagnostics`（`baseline_top5` vs `skill_top5`），明确标注为词面代理、不冒充官方白板；脚本自动完成覆盖/排序/校验 |
-| 新增能力/方法改进/创新证据 15 | 方法较通用 | 标准覆盖机制、词面诱饵检测、召回护栏、早落盘骨架、基线对照均为可验证的新增能力 |
-| 调用/稳定/异常 10 | 触发措辞偏英文单一；异常虽有表格但无落盘保护 | `description` 中英双语触发词；预算耗尽时保留 `partial` 全量骨架；空候选走 `completed_empty` |
-| 文档/资源/分享 10 | 无最小可运行示例、无依赖清单 | 新增 `README.md`、`config.json`、`examples/synthetic/`（含实际运行与校验输出），明确标注合成示例 |
+| 156689 | v1 | 65.00 |
+| 156803 | v2（加字段加脚本） | 64.00 |
+| 156957 | v3（v2 + GitHub 链接） | 69.67 |
+| v4（本版） | 聚焦减法版 | 待评测 |
 
-### 本地自测证据（合成示例，非官方案例）
-
-`examples/synthetic/` 含 5 条合成候选。实际运行结果：
-
-- `build_output.json`：`input_total=5`、`records=4`、`ranking=4`、`covered_original_ids=5`、契约字段 4 个全部镜像。
-- `validate_output.json`：`ok=true`，`issues=[]`，`warnings=[]`。
-- 覆盖点：预印本/正式版合并后 5 个原始 id 全部覆盖；词面诱饵按 E5 排除；元数据缺失进 `pending` + `review_queue`；案例自有标签保留原值。
-- 另测两个边界：空候选集 → `completed_empty` 且校验通过；JSON Schema 契约 + 嵌套 `input.papers` → 字段识别、候选发现与校验均通过。
-
-**增益声明边界**：以上均为合成示例的可复现性证据，不冒充官方案例、白板或 benchmark 分数。真实质量增益由平台用固定案例、基础 Agent/Skill Agent 对照生成。
+**增益声明边界**：v4 的改动基于题目原文、真实分数走势与公开方法论，不冒充官方分项或 benchmark 分数。真实质量增益由平台用固定案例、基础 Agent/Skill Agent 对照生成。合成示例仅证明流程可复现，不是官方案例结果。
 
 ## 复用与边界
 
-适用范围：固定候选集上的相关性筛选、分层标注、去重与可解释排序。不适用：实时数据库检索、全文系统综述、写作与引用格式生成。所有资源均为 UTF-8 文本，无二进制、无符号链接、无账号凭证或 API Key。
+随包资源：`references/decision-card.md`（判定卡与边界案例）、`scripts/`（纯标准库构建/校验）、`assets/result_template.json`（字段模板）、`examples/synthetic/`（合成输入 + 实际输出 + 校验报告，非官方案例）、`README.md`、`config.json`。仅 Python 3 标准库，无联网、无二进制、无符号链接、无账号凭证或 API Key。
 
-GitHub 公开链接：本版已写入 `GITHUB_URL.txt`，公开仓库为 `https://github.com/wuhedfdfd/literature-screening-ranking`（作品文件 `SKILL.md`），评审无需登录即可打开。
+GitHub 公开链接：已写入 `GITHUB_URL.txt`，公开仓库 `https://github.com/wuhedfdfd/literature-screening-ranking`（作品文件 `SKILL.md`），评审无需登录即可打开。
