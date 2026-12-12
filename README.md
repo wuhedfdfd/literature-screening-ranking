@@ -1,4 +1,4 @@
-# 文献筛选与智能排序 Skill（v4 · 聚焦版）
+# 文献筛选与智能排序 Skill（v5 · 聚焦版）
 
 ## 用途
 
@@ -17,14 +17,14 @@ scripts/build_result.py       可选：批量构建 result.json（纯标准库�
 scripts/validate_result.py    可选：覆盖/排名/契约/凭证校验
 assets/result_template.json   字段模板（示意，非答案）
 examples/synthetic/           最小可运行示例（合成输入 + 输出 + 校验报告）
-SUBMISSION.md                 作品说明与 v1→v4 分数对照
+SUBMISSION.md                 作品说明与 v1→v5 分数对照
 config.json                   依赖与文件清单
 GITHUB_URL.txt                公开作品链接
 ```
 
 ## 运行时调用
 
-平台把本目录安装到 `/skills/weekly-skill`。Agent 在 `/input/case.json` 与 `/input/task.md` 读取输入，**直接写** `/app/output/result.json`。主流程不要求运行脚本、不要求中间文件——这是 v4 相对 v2 的关键简化：少一次完整结构化输出，把预算留给相关性判断本身。
+平台把本目录安装到 `/skills/weekly-skill`。Agent 在 `/input/case.json` 与 `/input/task.md` 读取输入，**直接写** `/app/output/result.json`。主流程不要求运行脚本、不要求中间文件——这是 v4 起相对 v2 的关键简化：少一次完整结构化输出，把预算留给相关性判断本身。v5 沿用该运行流程，规则正文未改。
 
 脚本仍可用，用于需要批量构建或提交前自查的场景：
 
