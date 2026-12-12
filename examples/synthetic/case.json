@@ -1,0 +1,54 @@
+{
+  "_note": "合成示例输入，非官方案例；用于演示调用流程与脚本输出，不含任何真实论文或答案。",
+  "id": "synthetic-demo-001",
+  "research_question": "图神经网络在分子性质预测中的应用，关注回归指标与可解释性",
+  "annotation_guideline": "直接相关：研究对象为分子性质预测且使用图神经网络；间接相关：方法相邻但对象不同；不相关：仅题名命中关键词或研究对象错配。",
+  "output_contract": ["case_id", "records", "ranking", "status"],
+  "candidates": [
+    {
+      "id": "c-01",
+      "title": "Message Passing Neural Networks for Molecular Property Prediction",
+      "authors": ["Demo A", "Demo B"],
+      "year": 2023,
+      "venue": "Demo Journal",
+      "doi": "10.1000/demo.001",
+      "abstract": "We study message passing graph neural networks for regression of molecular properties on a benchmark of 12 tasks, and report mean absolute error plus atom-level attribution for interpretability."
+    },
+    {
+      "id": "c-02",
+      "title": "Graph Neural Networks for Molecular Property Prediction in Yeast Protein Folding",
+      "authors": ["Demo C"],
+      "year": 2022,
+      "venue": "Demo Conf",
+      "doi": "10.1000/demo.002",
+      "abstract": "The method predicts protein folding stability in yeast. No molecular property regression task or interpretability analysis is performed."
+    },
+    {
+      "id": "c-03",
+      "title": "A Graph Attention Model for Molecules (preprint)",
+      "authors": ["Demo D", "Demo E"],
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "doi": null,
+      "abstract": "Preprint version of a graph attention model for molecular property regression with attention-based interpretability."
+    },
+    {
+      "id": "c-04",
+      "title": "A Graph Attention Model for Molecules",
+      "authors": ["Demo D", "Demo E"],
+      "year": 2024,
+      "venue": "Demo Journal",
+      "doi": "10.1000/demo.004",
+      "abstract": "Journal version of the same graph attention model for molecular property regression with attention-based interpretability."
+    },
+    {
+      "id": "c-05",
+      "title": "Neural Networks for Molecules",
+      "authors": ["Demo F"],
+      "year": null,
+      "venue": null,
+      "doi": null,
+      "abstract": null
+    }
+  ]
+}
