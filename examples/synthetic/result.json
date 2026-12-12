@@ -1,0 +1,319 @@
+{
+  "case_id": "synthetic-demo-001",
+  "output_contract_fields": [
+    "case_id",
+    "records",
+    "ranking",
+    "status"
+  ],
+  "contract_field_status": {
+    "case_id": "computed_by_builder",
+    "records": "computed_by_builder",
+    "ranking": "computed_by_builder",
+    "status": "computed_by_builder"
+  },
+  "contract_source": "$.output_contract",
+  "status": "completed",
+  "assumptions": [
+    "采用案例 annotation_guideline 的自有标签（直接相关/间接相关/不相关）",
+    "未指定 top-k，前 20%（至少 1 条）为优先复核区"
+  ],
+  "case_standard": [
+    {
+      "path": "$.annotation_guideline",
+      "value": "直接相关：研究对象为分子性质预测且使用图神经网络；间接相关：方法相邻但对象不同；不相关：仅题名命中关键词或研究对象错配。"
+    }
+  ],
+  "input_summary": {
+    "input_total": 5,
+    "candidate_path": "$.candidates",
+    "missing_field_counts": {},
+    "source_paths": [
+      "/input/case.json",
+      "/input/task.md"
+    ]
+  },
+  "dedup_summary": {
+    "input_total": 5,
+    "work_units": 4,
+    "merged_count": 1,
+    "removed_duplicate_count": 1,
+    "needs_review_count": 1,
+    "fixture_count": 0
+  },
+  "records": [
+    {
+      "work_unit_id": "WU-001",
+      "member_ids": [
+        "c-01"
+      ],
+      "title": "Message Passing Neural Networks for Molecular Property Prediction",
+      "authors": [
+        "Demo A",
+        "Demo B"
+      ],
+      "year": 2023,
+      "venue": "Demo Journal",
+      "doi": "10.1000/demo.001",
+      "source_url": null,
+      "fixture": false,
+      "pub_status": "published",
+      "preferred_citation": "c-01",
+      "relevance_level": "direct",
+      "review_queue": false,
+      "review_reason": null,
+      "evidence_level": "abstract",
+      "scores": {
+        "research_question_fit": 2,
+        "population_fit": 2,
+        "method_fit": 2,
+        "evidence_fit": 1,
+        "time_fit": 2,
+        "conflict_flag": 0
+      },
+      "decision": "include",
+      "evidence_role": "core_evidence",
+      "priority_zone": "later",
+      "rationale": "摘要逐字说明使用 message passing graph neural networks 对分子性质做回归，并给出 MAE 与原子级归因，命中案例“直接相关”。",
+      "evidence_quote": "message passing graph neural networks for regression of molecular properties on a benchmark of 12 tasks, and report mean absolute error plus atom-level attribution for interpretability",
+      "source_locator": "case.json:candidates[0].abstract",
+      "confidence": "high",
+      "status": "completed",
+      "uncertainty_note": "",
+      "input_order": 0,
+      "score": 13,
+      "baseline_title_hits": 4
+    },
+    {
+      "work_unit_id": "WU-002",
+      "member_ids": [
+        "c-02"
+      ],
+      "title": "Graph Neural Networks for Molecular Property Prediction in Yeast Protein Folding",
+      "authors": [
+        "Demo C"
+      ],
+      "year": 2022,
+      "venue": "Demo Conf",
+      "doi": "10.1000/demo.002",
+      "source_url": null,
+      "fixture": false,
+      "pub_status": "published",
+      "preferred_citation": "c-02",
+      "relevance_level": "unrelated",
+      "review_queue": false,
+      "review_reason": null,
+      "evidence_level": "abstract",
+      "scores": {
+        "research_question_fit": 0,
+        "population_fit": 0,
+        "method_fit": 1,
+        "evidence_fit": 1,
+        "time_fit": 2,
+        "conflict_flag": 0
+      },
+      "decision": "exclude",
+      "evidence_role": "none",
+      "priority_zone": "later",
+      "rationale": "词面诱饵：题名命中词 Graph Neural Networks / Molecular Property Prediction；摘要证据：“predicts protein folding stability in yeast. No molecular property regression task”；结论：题名命中、实质为酵母蛋白折叠 -> 命中 E5 与 E1，排除。",
+      "evidence_quote": "The method predicts protein folding stability in yeast. No molecular property regression task or interpretability analysis is performed.",
+      "source_locator": "case.json:candidates[1].abstract",
+      "confidence": "high",
+      "status": "completed",
+      "uncertainty_note": "",
+      "input_order": 1,
+      "score": 5,
+      "baseline_title_hits": 5
+    },
+    {
+      "work_unit_id": "WU-003",
+      "member_ids": [
+        "c-03",
+        "c-04"
+      ],
+      "title": "A Graph Attention Model for Molecules",
+      "authors": [
+        "Demo D",
+        "Demo E"
+      ],
+      "year": 2024,
+      "venue": "Demo Journal",
+      "doi": "10.1000/demo.004",
+      "source_url": null,
+      "fixture": false,
+      "pub_status": "published",
+      "preferred_citation": "c-04",
+      "relevance_level": "direct",
+      "review_queue": false,
+      "review_reason": null,
+      "evidence_level": "abstract",
+      "scores": {
+        "research_question_fit": 2,
+        "population_fit": 2,
+        "method_fit": 2,
+        "evidence_fit": 1,
+        "time_fit": 2,
+        "conflict_flag": 0
+      },
+      "decision": "include",
+      "evidence_role": "core_evidence",
+      "priority_zone": "review_first",
+      "rationale": "同一研究的预印本 c-03 与正式版 c-04 合并为工作单元；正式版为首选引文，预印本未经同行评审但保留为变体。摘要说明图注意力模型用于分子性质回归与注意力可解释性，命中“直接相关”。",
+      "evidence_quote": "graph attention model for molecular property regression with attention-based interpretability",
+      "source_locator": "case.json:candidates[3].abstract",
+      "confidence": "high",
+      "status": "completed",
+      "uncertainty_note": "c-03 为未经同行评审的预印本",
+      "input_order": 2,
+      "score": 13,
+      "baseline_title_hits": 1
+    },
+    {
+      "work_unit_id": "WU-004",
+      "member_ids": [
+        "c-05"
+      ],
+      "title": "Neural Networks for Molecules",
+      "authors": [
+        "Demo F"
+      ],
+      "year": null,
+      "venue": null,
+      "doi": null,
+      "source_url": null,
+      "fixture": false,
+      "pub_status": "unknown",
+      "preferred_citation": null,
+      "relevance_level": "indirect",
+      "review_queue": true,
+      "review_reason": "摘要与年份缺失，无法确认研究对象与指标",
+      "evidence_level": "metadata_only",
+      "scores": {
+        "research_question_fit": 1,
+        "population_fit": 1,
+        "method_fit": 1,
+        "evidence_fit": 0,
+        "time_fit": 1,
+        "conflict_flag": 0
+      },
+      "decision": "pending",
+      "evidence_role": "background",
+      "priority_zone": "later",
+      "rationale": "仅有题名“Neural Networks for Molecules”，摘要与年份未提供（null），无法判断是否使用图神经网络或做性质回归；进入待定与人工复核，不补造元数据。",
+      "evidence_quote": null,
+      "source_locator": "case.json:candidates[4]",
+      "confidence": "low",
+      "status": "completed",
+      "uncertainty_note": "摘要与年份缺失",
+      "input_order": 3,
+      "score": 6,
+      "baseline_title_hits": 2
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "work_unit_id": "WU-003",
+      "decision": "include",
+      "score": 13,
+      "priority_zone": "review_first",
+      "tie_break_reason": "首位，无需平局判定"
+    },
+    {
+      "rank": 2,
+      "work_unit_id": "WU-001",
+      "decision": "include",
+      "score": 13,
+      "priority_zone": "later",
+      "tie_break_reason": "年份较新"
+    },
+    {
+      "rank": 3,
+      "work_unit_id": "WU-004",
+      "decision": "pending",
+      "score": 6,
+      "priority_zone": "later",
+      "tie_break_reason": "决策层优先：pending > include"
+    },
+    {
+      "rank": 4,
+      "work_unit_id": "WU-002",
+      "decision": "exclude",
+      "score": 5,
+      "priority_zone": "later",
+      "tie_break_reason": "决策层优先：exclude > pending"
+    }
+  ],
+  "ranking_rules": "案例自有标签优先：直接相关>间接相关>不相关；score 降序；evidence_fit 降序；年份降序；题名字序；原始顺序。",
+  "ranking_scoring_source": "case.json:$.annotation_guideline（覆盖 Skill 默认口径）",
+  "evidence_log": [
+    {
+      "step": "read_input",
+      "action": "读取合成 case.json",
+      "source_locator": "examples/synthetic/case.json",
+      "timestamp": "2026-12-12T00:00:00+00:00",
+      "detail": "5 条候选"
+    },
+    {
+      "step": "case_standard",
+      "action": "采用案例 annotation_guideline 自有标签",
+      "source_locator": "case.json:$.annotation_guideline",
+      "timestamp": "2026-12-12T00:00:00+00:00",
+      "detail": "直接相关/间接相关/不相关"
+    }
+  ],
+  "uncertainty": [
+    {
+      "work_unit_id": "WU-004",
+      "reason": "摘要与年份缺失，仅有题名",
+      "impact": "无法判定相关性层级，可能漏掉关键文献",
+      "suggested_action": "人工补充摘要与年份后重新判定"
+    }
+  ],
+  "change_record": [
+    {
+      "step": "dedup",
+      "from": "c-03 + c-04",
+      "to": "WU-003",
+      "reason": "预印本与正式版配对合并，preferred_citation=c-04",
+      "timestamp": "2026-12-12T00:00:00+00:00"
+    }
+  ],
+  "screening_summary": {
+    "include": 2,
+    "core_evidence": 2,
+    "exclude": 1,
+    "none": 1,
+    "pending": 1,
+    "background": 1
+  },
+  "diagnostics": {
+    "baseline": "title_keyword_hits",
+    "query_terms": [
+      "graph",
+      "molecular",
+      "networks",
+      "neural",
+      "property",
+      "关注回归指标与可解释性",
+      "分子",
+      "图神经网络",
+      "图神经网络在分子性质预测中的应用"
+    ],
+    "baseline_top5": [
+      "WU-002",
+      "WU-001",
+      "WU-004",
+      "WU-003"
+    ],
+    "skill_top5": [
+      "WU-003",
+      "WU-001",
+      "WU-004",
+      "WU-002"
+    ],
+    "changed_positions": 2,
+    "note": "基线为可复现的词面代理，不是官方白板分数；仅用于展示词面命中陷阱的修正。"
+  },
+  "top_k": 1
+}
