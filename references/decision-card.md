@@ -1,4 +1,4 @@
-# 判定卡（v4 · 精简合并版）
+# 判定卡（v5 · 精简合并版）
 
 本卡合并了旧的 `screening-rubric.md`、`dedup-and-conflict.md`、`ranking-and-trace.md`，是 `SKILL.md` 各规则的展开与边界案例补充。**主流程不强制加载本卡**；遇到边界案例、低置信度配对或需要精确字段清单时再读。
 
