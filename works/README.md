@@ -41,3 +41,5 @@
 - [实验方案生成与优化](challenge-cf1995b5/c88b9860b9583f766cb05dd8b9053cb0792a1c00acdaaf6f1ed749c489e152b7/)
 - [实验参数优化建议](challenge-ec02b694/ca34986c8bcbcbfc59c7eab9df48d94f8be48118de2813d2c5b6f56de131938f/)
 - [实验结果解释与异常分析](challenge-8354c69a/1e4f285451a1d21f8c7cefde893e35866550f6e8c229e081e66ce6dc0d994b9b/)
+- [学术论文写作](challenge-308a6fdc/357a12050f942b94dab6bd5299b7b1e63c0525c9945e8c05a384e51e0b779e62/)
+- [科研资料库与文件管理](challenge-2bfd9194/423162ee46a6450e826ecf609b228e2f25f4c33baecc68f221fdd238f80e00b4/)
