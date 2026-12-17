@@ -1,0 +1,14 @@
+case_id: 
+status: 
+start_time: 
+input_files: 
+source_snapshot_path: 
+rows_before_cleaning: 
+columns: 
+cleaning_rules_path: 
+rows_after_cleaning: 
+statistical_plan_path: 
+figure_paths: 
+report_path: 
+result_json_path: 
+issues: 
